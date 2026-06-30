@@ -1,0 +1,33 @@
+<div class="row p-2">
+  <button mat-raised-button color="primary" routerLink="addProduct">
+    +Add Product
+  </button>
+</div>
+
+<div class="row p-2">
+  <div class="col-md-4">
+    <div class="card" style="background-color: #ededed">
+      <div class="card-body">
+        <ul
+          class="list-group"
+          *ngIf="getAllProductsData.length > 0; else noData"
+        >
+          <li
+          routerLinkActive="active"
+            [routerLink]="product.pid"
+            *ngFor="let product of getAllProductsData"
+            class="list-group-item"
+          >
+            {{ product.productName }}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+<ng-template #noData>
+  <p class="alert alert-danger">NO PRODUCT YET..!</p>
+</ng-template>

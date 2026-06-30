@@ -1,0 +1,179 @@
+<div class="card">
+  <div class="card-body">
+    <form [formGroup]="userForm" (ngSubmit)="onAddUser()">
+      <div class="form-group">
+        <label>User Name</label>
+        <input type="text" class="form-control" formControlName="userName" />
+      </div>
+      <div class="form-group">
+        <label>User Role</label>
+        <select class="form-control" formControlName="userRole">
+          <option value="">Select Role</option>
+          <option value="Admin">Admin</option>
+          <option value="Candidate">Candidate</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Profile Image</label>
+        <input
+          type="text"
+          class="form-control"
+          formControlName="profileImage"
+        />
+      </div>
+      <div class="form-group">
+        <label>Profile Description</label>
+        <textarea
+          rows="3"
+          class="form-control"
+          formControlName="profileDescription"
+        >
+        </textarea>
+      </div>
+      <div class="form-group">
+        <label>Experience</label>
+        <select class="form-control" formControlName="experienceYears">
+          <option value="">Select Experience</option>
+          <option value="1 to 3 years">1 to 3 years</option>
+          <option value="3 to 5 years">3 to 5 years</option>
+          <option value="7 to 9 years">7 to 9 years</option>
+        </select>
+      </div>
+      <div class="form-check mb-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          id="active"
+          formControlName="isActive"
+        />
+        <label class="form-check-label" for="active"> Active User </label>
+      </div>
+      <hr />
+      <h5>Skills</h5>
+      <div formArrayName="skills">
+        <div
+          class="form-row mb-2"
+          *ngFor="let skill of skillArr.controls; let i = index"
+        >
+          <div class="col-md-10">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Enter Skill"
+              [formControlName]="i"
+            />
+          </div>
+          <div class="col-md-2">
+            <button
+              class="btn btn-danger btn-block"
+              type="button"
+              (click)="onRemoveSkill(i)"
+            >
+              Remove
+            </button>
+          </div>
+        </div>
+      </div>
+      <button
+        [disabled]="skillArr.invalid"
+        class="btn btn-primary mb-3"
+        type="button"
+        (click)="onAddSkill()"
+      >
+        Add Skill
+      </button>
+
+      <hr />
+
+      <div formGroupName="address">
+        <div class="row">
+          <div class="col-md-6" formGroupName="current">
+            <h5>Current Address</h5>
+
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="City"
+              formControlName="city"
+            />
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="State"
+              formControlName="state"
+            />
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Country"
+              formControlName="country"
+            />
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Zipcode"
+              formControlName="zipcode"
+            />
+          </div>
+
+          <div class="col-md-6" formGroupName="permanent">
+            <h5>Permanent Address</h5>
+
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="City"
+              formControlName="city"
+            />
+
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="State"
+              formControlName="state"
+            />
+            <input
+              type="text"
+              class="form-control mb-2"
+              placeholder="Country"
+              formControlName="country"
+            />
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Zipcode"
+              formControlName="zipcode"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-check my-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          id="same"
+          formControlName="isAddSame"
+        />
+        <label class="form-check-label" for="same">
+          Current & Permanent Address Same
+        </label>
+      </div>
+      <button
+        *ngIf="!isInEditMode"
+        class="btn btn-success btn-block w-100"
+        type="submit"
+      >
+        Add User
+      </button>
+      <button
+        *ngIf="isInEditMode"
+        class="btn btn-info btn-block w-100"
+        type="button"
+        (click)="onUpdateUser()"
+      >
+        Update User
+      </button>
+    </form>
+  </div>
+</div>

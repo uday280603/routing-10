@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-md-10 offset-md-1">
+    <div class="card">
+      <div class="card-body">
+        <form [formGroup]="productForm" (ngSubmit)="onAddProduct()">
+          <div class="form-group">
+            <label for="productName">Product Name*</label>
+            <input
+              type="text"
+              class="form-control"
+              id="productName"
+              formControlName="productName"
+            />
+          </div>
+          <div class="form-group">
+            <label for="productImg">Product Image*</label>
+            <input
+              type="text"
+              class="form-control"
+              id="productImg"
+              formControlName="productImg"
+            />
+          </div>
+          <div class="form-group">
+            <label for="canReturn">Can Return*</label>
+            <select
+              class="form-control"
+              id="canReturn"
+              formControlName="canReturn"
+            >
+              <option [ngValue]="true">Yes</option>
+              <option [ngValue]="false">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="state">Product State*</label>
+            <select class="form-control" id="state" formControlName="state">
+              <option value="Delivered">Delivered</option>
+              <option value="Dispatch">Dispatch</option>
+              <option value="On-Way">On-Way</option>
+            </select>
+          </div>
+          <button
+            *ngIf="!isInEditMode"
+            mat-raised-button
+            color="primary"
+            class="w-100"
+            type="submit"
+          >
+            Add Product
+          </button>
+          <button
+            *ngIf="isInEditMode"
+            mat-raised-button
+            color="accent"
+            class="w-100"
+            type="button"
+            (click)="onupdate()"
+          >
+            Update Product
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

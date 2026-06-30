@@ -1,0 +1,35 @@
+<main class="main-auth">
+  <ng-container
+    *ngIf="!allReadyHasAccount"
+    class="d-flex justify-content-center align-item-center"
+  >
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <h3>Sign Up</h3>
+          <form [formGroup]="signUpForm">
+            <div class="form-group">
+              <label for="email">Email*</label>
+              <input type="text" class="form-control" formControlName="email"/>
+            </div>
+            <div class="form-group">
+              <label for="password">Password*</label>
+              <input type="text" class="form-control" formControlName="password">
+            </div>
+            <div class="form-group">
+              <label for="userRole">User Role*</label>
+              <select type="text" class="form-control" formControlName="userRole">
+                <option value="Admin">Admin</option>
+                <option value="Buyer">Buyer</option>
+                <option value="SuperAdmin">SuperAdmin</option>
+              </select>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="allReadyHasAccount">
+    <h3>Log In</h3>
+  </ng-container>
+</main>
