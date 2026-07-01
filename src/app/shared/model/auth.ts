@@ -6,5 +6,5 @@ export interface ILoginUser{
 export interface IRegisterUser{
     email : string,
     password : string,
-    userRole  :'Admin' |'Buyer' |'SuperAdmin'
+    userRole  :'admin' |'buyer' |'superAdmin'
 }

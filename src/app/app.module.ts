@@ -15,6 +15,7 @@ import { UserFormComponent } from './shared/component/USER/user-form/user-form.c
 import { MaterialModule } from './shared/component/module/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { AuthComponent } from './shared/component/AUTH/auth/auth.component';
+import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { AuthComponent } from './shared/component/AUTH/auth/auth.component';
     AppRoutingModule,
     BrowserAnimationsModule,
     MaterialModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]

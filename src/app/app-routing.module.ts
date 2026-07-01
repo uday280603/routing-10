@@ -8,15 +8,22 @@ import { ProductFormComponent } from './shared/component/PRODUCT/product-form/pr
 import { UserComponent } from './shared/component/USER/user/user.component';
 import { UserFormComponent } from './shared/component/USER/user-form/user-form.component';
 import { AuthComponent } from './shared/component/AUTH/auth/auth.component';
+import { AuthGuard } from './shared/service/auth.gaurd';
 
 const routes: Routes = [
   {
     path: '',
     component: AuthComponent,
   },
+   {
+    path: 'home',
+    component: HomeComponent,
+    canActivate :[AuthGuard],
+  },
   {
     path: 'products',
     component: ProductDashboardComponent,
+    canActivate :[AuthGuard],
     children: [
       {
         path: 'addProduct',
@@ -35,6 +42,7 @@ const routes: Routes = [
   {
     path: 'users',
     component: UserDashboardComponent,
+    canActivateChild :[AuthGuard],
     children: [
       {
         path: 'addUser',
