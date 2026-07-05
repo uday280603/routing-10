@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { Iuser } from 'src/app/shared/model/Iuser';
 import { UserService } from 'src/app/shared/service/user.service';
 
@@ -10,7 +11,7 @@ import { UserService } from 'src/app/shared/service/user.service';
 export class UserDashboardComponent implements OnInit {
   getAllUsers!: Iuser[];
 
-  constructor(private _userService: UserService) {}
+  constructor(private _userService: UserService , private _router : Router) {}
 
   ngOnInit(): void {
     this.getAll();
@@ -20,7 +21,12 @@ export class UserDashboardComponent implements OnInit {
     this._userService.fetchAllUser().subscribe({
       next: (data) => {
         this.getAllUsers = data;
+        this._router.navigate(['users', this.getAllUsers[0].userId]);
       },
+      error : err =>{
+        console.log(err);
+        
+      }
     });
   }
 }

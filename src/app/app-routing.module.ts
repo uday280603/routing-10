@@ -9,21 +9,29 @@ import { UserComponent } from './shared/component/USER/user/user.component';
 import { UserFormComponent } from './shared/component/USER/user-form/user-form.component';
 import { AuthComponent } from './shared/component/AUTH/auth/auth.component';
 import { AuthGuard } from './shared/service/auth.gaurd';
+import { UserRoleGuard } from './shared/service/userRole.guard';
 
 const routes: Routes = [
   {
     path: '',
     component: AuthComponent,
   },
-   {
+  {
     path: 'home',
     component: HomeComponent,
-    canActivate :[AuthGuard],
+    data: {
+      userRoles: ['admin', 'buyer', 'superAdmin'],
+    },
+    canActivate: [AuthGuard , UserRoleGuard],
   },
   {
     path: 'products',
     component: ProductDashboardComponent,
-    canActivate :[AuthGuard],
+    title: 'products',
+    data: {
+      userRoles: ['admin', 'superAdmin','buyer'],
+    },
+    canActivate :[AuthGuard ,UserRoleGuard],
     children: [
       {
         path: 'addProduct',
@@ -42,7 +50,11 @@ const routes: Routes = [
   {
     path: 'users',
     component: UserDashboardComponent,
-    canActivateChild :[AuthGuard],
+    canActivate: [AuthGuard , UserRoleGuard],
+    title: 'users',
+    data: {
+      userRoles: ['superAdmin'],
+    },
     children: [
       {
         path: 'addUser',
@@ -57,7 +69,7 @@ const routes: Routes = [
         component: UserFormComponent,
       },
     ],
-  },
+  }
 ];
 
 @NgModule({

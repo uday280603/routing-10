@@ -43,7 +43,7 @@ export class AuthService {
     localStorage.setItem('userRole', userRole);
   }
 
-  getUserRole(userRole: string) {
-    localStorage.getItem('userRole');
+  getUserRole()  : string | null{
+   return localStorage.getItem('userRole');
   }
 }
