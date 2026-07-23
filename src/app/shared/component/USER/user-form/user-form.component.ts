@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormArray, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Observable } from 'rxjs';
+import { IcanDeactive } from 'src/app/shared/model/IcanDeactivated';
 import { Iuser } from 'src/app/shared/model/Iuser';
 import { SnackbarService } from 'src/app/shared/service/snackbar.service';
 import { UserService } from 'src/app/shared/service/user.service';
@@ -10,7 +12,7 @@ import { UserService } from 'src/app/shared/service/user.service';
   templateUrl: './user-form.component.html',
   styleUrls: ['./user-form.component.scss'],
 })
-export class UserFormComponent implements OnInit {
+export class UserFormComponent implements OnInit , IcanDeactive {
   userId!: string;
   userobj!: Iuser;
   userForm!: FormGroup;
@@ -22,6 +24,7 @@ export class UserFormComponent implements OnInit {
     private _router: Router,
     private _activatedRoute: ActivatedRoute,
   ) {}
+
 
   ngOnInit(): void {
     this.onCreate();
@@ -140,10 +143,20 @@ export class UserFormComponent implements OnInit {
         next: (data) => {
           this._snackbar.openSnackbar(data.msg);
           this._router.navigate(['users']);
+          this.isInEditMode = false
         },
       });
     } else {
       this.userForm.markAllAsTouched();
+    }
+  }
+
+    canDeactive(){
+    if(this.isInEditMode && this.userForm.dirty){
+      return confirm(`Are you sure to discard changes..?`)
+    }
+    else{
+      return true;
     }
   }
 }

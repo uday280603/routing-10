@@ -13,7 +13,6 @@ import { AuthService } from './auth.service';
   providedIn: 'root',
 })
 export class UserRoleGuard implements CanActivate {
-  private _activatedRoute = inject(ActivatedRoute);
   private _authService = inject(AuthService)
 
   canActivate(
@@ -24,14 +23,8 @@ export class UserRoleGuard implements CanActivate {
     | Promise<boolean | UrlTree>
     | boolean
     | UrlTree {
-    console.log(route);
-
     let userRoleArr = route.data['userRoles'];
     let logInUser = this._authService.getUserRole()!;
-    
-    console.log(userRoleArr);
-    
-
     return userRoleArr.includes(logInUser);
   }
 }

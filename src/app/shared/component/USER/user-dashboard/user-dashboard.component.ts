@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Iuser } from 'src/app/shared/model/Iuser';
 import { UserService } from 'src/app/shared/service/user.service';
 
@@ -11,11 +11,18 @@ import { UserService } from 'src/app/shared/service/user.service';
 export class UserDashboardComponent implements OnInit {
   getAllUsers!: Iuser[];
 
-  constructor(private _userService: UserService , private _router : Router) {}
+  constructor(
+    private _userService: UserService,
+    private _router: Router,
+    private _activedRoute: ActivatedRoute,
+  ) {
+    this.getAllUsers = _activedRoute.snapshot.data['users'];
+  }
 
   ngOnInit(): void {
-    this.getAll();
+      this._router.navigate(['users', this.getAllUsers[0].userId]);
   }
+
 
   getAll() {
     this._userService.fetchAllUser().subscribe({
@@ -23,10 +30,9 @@ export class UserDashboardComponent implements OnInit {
         this.getAllUsers = data;
         this._router.navigate(['users', this.getAllUsers[0].userId]);
       },
-      error : err =>{
+      error: (err) => {
         console.log(err);
-        
-      }
+      },
     });
   }
 }

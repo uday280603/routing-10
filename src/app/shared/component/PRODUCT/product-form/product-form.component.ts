@@ -6,6 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { IcanDeactive } from 'src/app/shared/model/IcanDeactivated';
 import { Iproduct } from 'src/app/shared/model/Iproduct';
 import { ProductService } from 'src/app/shared/service/product.service';
 import { SnackbarService } from 'src/app/shared/service/snackbar.service';
@@ -15,7 +16,7 @@ import { SnackbarService } from 'src/app/shared/service/snackbar.service';
   templateUrl: './product-form.component.html',
   styleUrls: ['./product-form.component.scss'],
 })
-export class ProductFormComponent implements OnInit {
+export class ProductFormComponent implements OnInit, IcanDeactive {
   productForm!: FormGroup;
   isInEditMode: boolean = false;
   productId!: string;
@@ -81,10 +82,22 @@ export class ProductFormComponent implements OnInit {
         next: (data) => {
           this._snackbar.openSnackbar(data.msg);
           this._router.navigate(['products']);
+          this.isInEditMode = false
         },
       });
     } else {
       this.productForm.markAllAsTouched();
+    }
+  }
+
+
+
+      canDeactive(){
+    if(this.isInEditMode && this.productForm.dirty){
+      return confirm(`Are you sure to discard changes..?`)
+    }
+    else{
+      return true;
     }
   }
 }

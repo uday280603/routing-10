@@ -10,6 +10,8 @@ import { UserFormComponent } from './shared/component/USER/user-form/user-form.c
 import { AuthComponent } from './shared/component/AUTH/auth/auth.component';
 import { AuthGuard } from './shared/service/auth.gaurd';
 import { UserRoleGuard } from './shared/service/userRole.guard';
+import { CanDeactiveGuard } from './shared/service/can-deactive.guard';
+import { ResolverService } from './shared/service/resolver.resolver';
 
 const routes: Routes = [
   {
@@ -36,6 +38,7 @@ const routes: Routes = [
       {
         path: 'addProduct',
         component: ProductFormComponent,
+        canDeactivate :[CanDeactiveGuard]
       },
       {
         path: ':id',
@@ -44,6 +47,7 @@ const routes: Routes = [
       {
         path: ':id/edit',
         component: ProductFormComponent,
+        canDeactivate :[CanDeactiveGuard]
       },
     ],
   },
@@ -55,10 +59,14 @@ const routes: Routes = [
     data: {
       userRoles: ['superAdmin'],
     },
+    resolve :{
+      users : ResolverService
+    },
     children: [
       {
         path: 'addUser',
         component: UserFormComponent,
+        canDeactivate :[CanDeactiveGuard]
       },
       {
         path: ':id',
@@ -67,6 +75,7 @@ const routes: Routes = [
       {
         path: ':id/edit',
         component: UserFormComponent,
+        canDeactivate :[CanDeactiveGuard]
       },
     ],
   }

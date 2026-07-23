@@ -1,7 +1,7 @@
-<div class="row mb-2  ml-2">
+<div class="row d-flex justify-content-end m-2">
   <button mat-raised-button color="primary" routerLink="addUser">+Add User</button>
 </div>
-<div class="row p-2">
+<div class="row mr-1">
   <div class="col-md-4">
     <div class="card">
       <div class="card-body">
@@ -9,6 +9,7 @@
           <li
           [routerLink]="user.userId"
           *ngFor="let user of getAllUsers"
+          routerLinkActive="active"
            class="list-group-item">{{user.userName}}</li>
         </ul>
       </div>
